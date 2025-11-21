@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SST Safety Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            text-align: center;
+            padding: 30px;
+        }
+        .quiz-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 450px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        button {
+            background: #0078ff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            margin-top: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #005fcc;
+        }
+        .option {
+            display: block;
+            background: #eee;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .option:hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Workplace Safety Quiz</h2>
+    <div class="quiz-box">
+        <div id="question"></div>
+        <div id="options"></div>
+        <button id="nextBtn" onclick="nextQuestion()" style="display:none;">Next</button>
+        <h3 id="score" style="display:none;"></h3>
+    </div>
+
+    <script>
+        const quiz = [
+            {
+                q: "What is the first step when identifying a workplace hazard?",
+                o: ["Report it immediately", "Ignore it", "Wait for someone else", "Take a picture"],
+                a: 0
+            },
+            {
+                q: "Which PPE is essential in mechanical workshops?",
+                o: ["Sunglasses", "Safety gloves and goggles", "Flip-flops", "Casual hat"],
+                a: 1
+            },
+            {
+                q: "Long working hours also require proper…",
+                o: ["Relaxation", "Noise", "Heavy lifting", "Skipping breaks"],
+                a: 0
+            },
+            {
+                q: "If you see an unsafe act, what should you do?",
+                o: ["Record it but stay silent", "Warn the person and report it", "Walk away", "Join them"],
+                a: 1
+            },
+            {
+                q: "Good workplace safety depends on…",
+                o: ["Luck", "Training and awareness", "Ignoring risks", "Working faster"],
+                a: 1
+            }
+        ];
+
+        let current = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            document.getElementById("question").innerHTML = "<h3>" + quiz[current].q + "</h3>";
+            let opts = "";
+            quiz[current].o.forEach((opt, i) => {
+                opts += `<div class='option' onclick='selectOption(${i})'>${opt}</div>`;
+            });
+            document.getElementById("options").innerHTML = opts;
+        }
+
+        function selectOption(i) {
+            if (i === quiz[current].a) score++;
+            document.getElementById("nextBtn").style.display = "block";
+            let options = document.querySelectorAll(".option");
+            options.forEach((opt, index) => {
+                if (index === quiz[current].a) opt.style.background = "#8fdf82";
+                else opt.style.background = "#ff8a8a";
+                opt.style.pointerEvents = "none";
+            });
+        }
+
+        function nextQuestion() {
+            current++;
+            if (current < quiz.length) {
+                document.getElementById("nextBtn").style.display = "none";
+                loadQuestion();
+            } else {
+                document.getElementById("question").style.display = "none";
+                document.getElementById("options").style.display = "none";
+                document.getElementById("nextBtn").style.display = "none";
+                document.getElementById("score").style.display = "block";
+                document.getElementById("score").innerHTML = 
+                    "Your final score: " + score + " / " + quiz.length;
+            }
+        }
+
+        loadQuestion();
+    </script>
+
+</body>
+</html>
